@@ -263,7 +263,8 @@ a { color: inherit; }
   box-shadow: 0 0 0 4px rgba(255, 201, 64, .25), 0 0 18px rgba(255, 201, 64, .6);
   transform: scale(1.25);
 }
-.cell-pair { display: inline-flex; gap: calc(var(--dot) * 1.3); }
+.cell-pair { display: inline-flex; }
+.cell-pair .cell + .cell { margin-left: calc(var(--dot) * 1.3); }
 
 /* ---------- Type ---------- */
 
@@ -582,6 +583,7 @@ strong { font-weight: 700; }
   background: linear-gradient(90deg, var(--amber) var(--read, 0%), rgba(255, 201, 64, .25) var(--read, 0%));
 }
 .rail .cell-pair .cell { --dot: 5px; --gap: 3px; }
+@media (max-width: 600px) { .rail .cell-pair .cell { --dot: 4px; --gap: 2px; } }
 .rail-mobile { display: none; }
 
 @media (max-width: 900px) {
