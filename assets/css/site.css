@@ -608,6 +608,7 @@ strong { font-weight: 700; }
 .prose h2 { margin: clamp(56px, 7vw, 88px) 0 18px; }
 .prose h3 { margin: 32px 0 10px; }
 .prose ul, .prose ol { padding-left: 1.3em; max-width: var(--measure); }
+.prose .people, .prose .statements, .prose .pipeline, .prose .timeline { padding-left: 0; max-width: none; }
 .prose li { margin-bottom: .5em; }
 .prose li::marker { color: var(--amber); }
 
