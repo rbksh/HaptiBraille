@@ -833,6 +833,7 @@ pre .s { color: var(--amber); }
   justify-content: space-between;
 }
 .site-footer p { margin: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* ---------- Page-load sequence (above the fold, never waits for scrolling) ---------- */
 
