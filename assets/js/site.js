@@ -438,7 +438,11 @@
     Array.prototype.forEach.call(this.readout ? this.readout.children : [], function (s) {
       s.className = finished ? "done" : "";
     });
-    if (finished && this.status) this.status.textContent = "Done. Change the word or the speed and try again.";
+    if (finished && this.status) {
+      this.status.textContent = this.fixed
+        ? "Done. Play it again as often as you like."
+        : "Done. Change the word or the speed and try again.";
+    }
   };
 
   document.querySelectorAll("[data-instrument]").forEach(function (el) { new Instrument(el); });
