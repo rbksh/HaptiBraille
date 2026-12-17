@@ -311,7 +311,7 @@
     var self = this;
     if (this.button) {
       this.button.addEventListener("click", function () {
-        if (self.raf) self.stop(); else self.play();
+        if (self.raf) { self.stop(); self.render(); } else self.play();
       });
     }
     if (this.input) {
