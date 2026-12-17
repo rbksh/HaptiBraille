@@ -226,7 +226,7 @@
     standard: { dot: 40, empty: 50, intra: 100, inter: 300, space: 600 },
     fast: { dot: 30, empty: 40, intra: 70, inter: 200, space: 450 }
   };
-  var TICK = 15;
+  var TICK = 12;
 
   /** Build segments for `text`: [{kind: tick|tap|gap|word, ms, cell, slot, char}] */
   function buildSequence(text, p) {
