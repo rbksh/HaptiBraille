@@ -541,7 +541,10 @@ strong { font-weight: 700; }
 }
 .callout h2 { margin-bottom: 10px; }
 .callout p { margin: 0; color: var(--mist); }
-@media (max-width: 760px) { .callout { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .callout { grid-template-columns: 1fr; }
+  .callout .btn { justify-self: start; }
+}
 
 /* ---------- Chapter pages ---------- */
 
