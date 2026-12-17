@@ -383,7 +383,8 @@
     this.button && (this.button.querySelector("span").textContent = "Stop");
     this.head.style.opacity = "1";
     if (this.status) {
-      this.status.textContent = this.canVibrate
+      // Desktop Chrome has navigator.vibrate too, but no motor to play it on.
+      this.status.textContent = this.canVibrate && window.matchMedia("(pointer: coarse)").matches
         ? "Playing. Hold your phone to feel it."
         : "Playing. This device can't vibrate from a web page, so watch the dots. On an Android phone in Chrome you'll feel it.";
     }
