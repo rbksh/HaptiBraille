@@ -362,7 +362,8 @@
       letters ? "Timeline of " + letters + " letters lasting " + secs + " seconds" : "Empty timeline");
     if (this.status && !this.raf) {
       this.status.textContent = letters
-        ? letters + (letters === 1 ? " letter" : " letters") + ", " + secs + " seconds of rhythm."
+        ? letters + (letters === 1 ? " letter" : " letters") + ", " + secs + " seconds of rhythm." +
+          (/[^a-z\s]/i.test(text) ? " This demo plays letters a to z only." : "")
         : "Type some letters a to z.";
     }
     fillCell(this.cell, seq.cells.length ? seq.cells[0].dots : "");
