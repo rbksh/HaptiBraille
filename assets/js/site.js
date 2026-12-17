@@ -157,6 +157,8 @@
     var target = { x: 0, y: 0 }, pos = { x: 0, y: 0 };
     window.addEventListener("pointermove", function (e) {
       target.x = e.clientX; target.y = e.clientY;
+      // Appear at the pointer instead of sliding in from a corner.
+      if (!cur.classList.contains("is-visible")) { pos.x = target.x; pos.y = target.y; }
       cur.classList.add("is-visible");
       var hit = e.target.closest && e.target.closest("a, button, input, label, [data-cursor]");
       cur.classList.toggle("is-active", !!hit);
