@@ -361,7 +361,7 @@
     var letters = seq.cells.length;
     var secs = (seq.total / 1000).toFixed(1);
     this.strip.setAttribute("aria-label",
-      letters ? "Timeline of " + letters + " letters lasting " + secs + " seconds" : "Empty timeline");
+      letters ? "Timeline of " + letters + (letters === 1 ? " letter" : " letters") + " lasting " + secs + " seconds" : "Empty timeline");
     if (this.status && !this.raf) {
       this.status.textContent = letters
         ? letters + (letters === 1 ? " letter" : " letters") + ", " + secs + " seconds of rhythm." +
