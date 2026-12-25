@@ -473,4 +473,31 @@
   };
 
   document.querySelectorAll("[data-instrument]").forEach(function (el) { new Instrument(el); });
+
+  /* ------------------------------------------------------------------
+     3D tilt: [data-tilt="degrees"] leans toward the pointer while it is
+     inside the element's section, and settles back when it leaves.
+     ------------------------------------------------------------------ */
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll("[data-tilt]").forEach(function (el) {
+      var max = parseFloat(el.getAttribute("data-tilt")) || 8;
+      var scope = el.closest("section") || el;
+      var queued = false, last = null;
+      function apply() {
+        queued = false;
+        if (!last) { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); return; }
+        var b = el.getBoundingClientRect();
+        var dx = (last.x - (b.left + b.width / 2)) / (window.innerWidth / 2);
+        var dy = (last.y - (b.top + b.height / 2)) / (window.innerHeight / 2);
+        dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
+        el.style.setProperty("--rx", (-dy * max).toFixed(2) + "deg");
+        el.style.setProperty("--ry", (dx * max).toFixed(2) + "deg");
+      }
+      scope.addEventListener("pointermove", function (e) {
+        last = { x: e.clientX, y: e.clientY };
+        if (!queued) { queued = true; requestAnimationFrame(apply); }
+      }, { passive: true });
+      scope.addEventListener("pointerleave", function () { last = null; requestAnimationFrame(apply); });
+    });
+  }
 })();

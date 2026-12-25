@@ -504,3 +504,19 @@ code { overflow-wrap: anywhere; }
 .sheet-wide { height: clamp(220px, 30vw, 400px); }
 .paper-band { display: none; padding-bottom: clamp(40px, 6vw, 80px); }
 .has-3d .paper-band { display: block; }
+
+/* ---------- the phone in 3D ---------- */
+.device-wrap { perspective: 1500px; }
+.device-tilt {
+  width: min(100%, 352px);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .7s var(--ease);
+}
+.device-tilt .device { width: 100%; }
+@keyframes device-in {
+  from { opacity: 0; transform: translateY(40px) translateZ(-120px) rotateX(18deg) rotateY(-30deg); }
+  to { opacity: 1; transform: none; }
+}
+.js .device { animation: device-in 1.3s var(--ease) .2s both; }
+@media (prefers-reduced-motion: reduce) { .js .device { animation: none; } }
