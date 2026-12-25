@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The problem: HaptiBraille</title>
+<meta name="description" content="Screen readers aren't private and don't work for deafblind people. Braille displays cost thousands.">
+<meta name="theme-color" content="#e8eae3">
+<meta property="og:title" content="The problem: HaptiBraille">
+<meta property="og:description" content="Screen readers aren't private and don't work for deafblind people. Braille displays cost thousands.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="page-problem">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="HaptiBraille home"><span data-cell="125"></span>HaptiBraille</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#feel">How it feels</a>
+      <a href="index.html#app">The app</a>
+      <a href="index.html#story">The story</a>
+      <a href="index.html#team">Team</a>
+    </nav>
+    <a class="btn btn-ink" href="https://github.com/rbksh/HaptiBraille/raw/main/main-v1/release/HaptiBraille.apk" download="HaptiBraille.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download<span class="hide-sm"> for Android</span></span></a>
+  </div>
+</header>
+<div class="wrap chapter">
+  <nav class="rail" aria-label="Chapters">
+    <p>The story</p>
+    <ol>
+      <li><a href="problem.html" aria-current="page"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="1"></span></span>The problem</a></li>
+      <li><a href="solution.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="12"></span></span>The solution</a></li>
+      <li><a href="audience.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="14"></span></span>Who it's for</a></li>
+      <li><a href="why.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="145"></span></span>Why we're doing this</a></li>
+      <li><a href="inspiration.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="15"></span></span>What inspired us</a></li>
+      <li><a href="how.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="124"></span></span>How it works</a></li>
+      <li><a href="what.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="1245"></span></span>What we're building</a></li>
+      <li><a href="tech.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="125"></span></span>The tech stack</a></li>
+    </ol>
+    <details class="rail-mobile">
+      <summary>Chapter 1 of 8: The problem</summary>
+      <ol>
+      <li><a href="problem.html" aria-current="page"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="1"></span></span>The problem</a></li>
+      <li><a href="solution.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="12"></span></span>The solution</a></li>
+      <li><a href="audience.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="14"></span></span>Who it's for</a></li>
+      <li><a href="why.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="145"></span></span>Why we're doing this</a></li>
+      <li><a href="inspiration.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="15"></span></span>What inspired us</a></li>
+      <li><a href="how.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="124"></span></span>How it works</a></li>
+      <li><a href="what.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="1245"></span></span>What we're building</a></li>
+      <li><a href="tech.html"><span class="cell-pair" aria-hidden="true"><span data-cell="3456"></span><span data-cell="125"></span></span>The tech stack</a></li>
+      </ol>
+    </details>
+  </nav>
+  <main id="main">
+    <header class="page-head">
+      <span class="cell-pair" aria-hidden="true"><span data-cell="3456" data-play data-delay="0"></span><span data-cell="1" data-play data-delay="0"></span></span>
+      <span class="kicker">Chapter 1 of 8</span>
+      <h1>The problem</h1>
+      <p class="lead">Reading a message shouldn't mean sharing it with everyone nearby, or buying a device that costs more than a month's wages.</p>
+    </header>
+    <article class="prose">
+
+<h2>Two options, and both let people down</h2>
+<p>Today a blind or deafblind person who wants to read a message on their phone has two main tools. Each one fails in a way that matters.</p>
+<div class="split">
+  <div>
+    <h3>Screen readers speak out loud</h3>
+    <p class="muted">TalkBack on Android and VoiceOver on iPhone read the screen aloud. They are free and built in, but:</p>
+    <ul>
+      <li><strong>There is no privacy.</strong> Everyone nearby hears your bank code, your doctor's message, your private chat.</li>
+      <li><strong>They don't work for deafblind people,</strong> who cannot hear the voice at all.</li>
+      <li><strong>They struggle in noise</strong>: on a bus, in a market, at a station.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Braille displays cost a fortune</h3>
+    <p class="muted">A refreshable Braille display is a separate device with tiny pins that rise and fall to form Braille under your fingers. It is private and works without sound, but:</p>
+    <ul>
+      <li><strong>It usually costs thousands of dollars,</strong> far more than the phone it connects to.</li>
+      <li><strong>It is another device</strong> to carry, charge and connect.</li>
+      <li><strong>Most people who need one can't get one,</strong> especially in lower-income countries.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>So some people have no way to read at all</h2>
+<p>Put those two facts together. A deafblind person who cannot afford a Braille display often has no practical way to read their own text messages. They wait for someone else to read them, which means giving up privacy and independence for something as ordinary as a message from family.</p>
+
+<h2>And a skill gap on top of it</h2>
+<figure class="figure">
+  <div class="ten" aria-hidden="true">
+    <span data-cell="123456" class="lit" data-play></span>
+    <span data-cell="123456"></span><span data-cell="123456"></span><span data-cell="123456"></span>
+    <span data-cell="123456"></span><span data-cell="123456"></span><span data-cell="123456"></span>
+    <span data-cell="123456"></span><span data-cell="123456"></span><span data-cell="123456"></span>
+  </div>
+  <figcaption>Our research suggests only about 1 in 10 blind and deafblind people can recognise vibration patterns and turn them into text today.</figcaption>
+</figure>
+<p>That means even a perfect technology isn't enough on its own. If reading by vibration is going to help people, they also need an easy way to <em>learn</em> it, at their own pace, without a teacher next to them.</p>
+
+<h2>What this looks like day to day</h2>
+<ul>
+  <li>A one-time bank code is read out loud on a crowded bus.</li>
+  <li>A deafblind person waits hours for a relative to come and read their messages.</li>
+  <li>A shopkeeper wants to say something simple, and there is no way for the message to reach the person in front of them.</li>
+</ul>
+
+    </article>
+    <nav class="pager" aria-label="Chapter navigation"><a class="prev" href="index.html#story"><small>Back to</small><strong>The start</strong></a><a class="next" href="solution.html"><small>Next chapter</small><strong>The solution</strong></a></nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="HaptiBraille home"><span data-cell="125"></span>HaptiBraille</a>
+    <p class="footer-links"><a class="link" href="https://github.com/rbksh/HaptiBraille/raw/main/main-v1/release/HaptiBraille.apk" download="HaptiBraille.apk">Download for Android</a> <a class="link" href="https://github.com/rbksh/HaptiBraille">Source on GitHub</a></p>
+    <p>&copy; 2026 HaptiBraille</p>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
