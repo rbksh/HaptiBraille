@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#e8eae3}canvas{display:block}</style>
+<canvas id="c" width="720" height="720"></canvas>
+<script type="module">
+import { Orb } from "../orb.js";
+const L = 16, TAU = Math.PI * 2;
+const orb = new Orb();
+const ctx = document.getElementById("c").getContext("2d");
+window.seek = (t) => {
+  ctx.clearRect(0, 0, 720, 720);
+  const vs = orb.render(560, { amp: 0.035, think: t > 6 && t < 10 ? 1 : 0, bloom: 0, tap: 0, shadow: 1, leanX: 0, leanY: 0,
+    ph: TAU * 2 * t / L, phFast: TAU * 6 * t / L });
+  orb.blit(ctx, vs, 80, 80, 560, 560);
+  return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+window.orbLost = () => orb.lost;
+window.__ready = true;
+</script>
