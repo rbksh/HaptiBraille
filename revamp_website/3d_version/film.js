@@ -174,7 +174,7 @@ const orb = new Orb();
 
 let layout = { W: 1440, H: 1440, zone: [0, 0, 1440, 1440], fill: [0.7, 0.74], vertical: false };
 function setLayout(name) {
-  if (name === "vertical") layout = { W: 1080, H: 1920, zone: [120, 240, 960, 1140], fill: [0.92, 0.92], vertical: true };
+  if (name === "vertical") layout = { W: 1080, H: 1920, zone: [120, 240, 960, 1110], fill: [0.92, 0.9], vertical: true };
   else layout = { W: 1440, H: 1440, zone: [0, 0, 1440, 1440], fill: [0.7, 0.74], vertical: false };
   const f = $("frame");
   f.style.width = layout.W + "px"; f.style.height = layout.H + "px";
@@ -182,15 +182,17 @@ function setLayout(name) {
   document.body.style.width = layout.W + "px";
   const cap = $("caption");
   cap.style.display = layout.vertical ? "block" : "none";
-  cap.style.top = "1196px";
+  cap.style.top = "1176px";
   buildCamera();
 }
 let camS, camX, camY;
 function buildCamera() {
   const [zx0, zy0, zx1, zy1] = layout.zone, zw = zx1 - zx0, zh = zy1 - zy0;
-  camS = ch(camKeys.map(([t, s]) => [t, Math.log(Math.min(zw * layout.fill[0] / CAMB[s][2], zh * layout.fill[1] / CAMB[s][3]))]), SPR.cam);
-  camX = ch(camKeys.map(([t, s]) => [t, CAMB[s][0]]), SPR.cam);
-  camY = ch(camKeys.map(([t, s]) => [t, CAMB[s][1]]), SPR.cam);
+  // vertical: the push-in keeps the whole feedback card in the zone, clear of the caption
+  const B = layout.vertical ? { ...CAMB, push: [720, 630, 680, 740] } : CAMB;
+  camS = ch(camKeys.map(([t, s]) => [t, Math.log(Math.min(zw * layout.fill[0] / B[s][2], zh * layout.fill[1] / B[s][3]))]), SPR.cam);
+  camX = ch(camKeys.map(([t, s]) => [t, B[s][0]]), SPR.cam);
+  camY = ch(camKeys.map(([t, s]) => [t, B[s][1]]), SPR.cam);
 }
 setLayout("square");
 
