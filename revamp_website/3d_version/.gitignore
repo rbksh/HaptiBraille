@@ -1,0 +1,6 @@
+tools/node_modules/
+tools/package-lock.json
+_frames/
+_frames_v/
+out/*-master.mp4
+out/*.wav
