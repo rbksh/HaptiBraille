@@ -33,9 +33,6 @@ body { font-family: "AHN", system-ui, sans-serif; color: var(--ink); -webkit-fon
 .caret { display: inline-block; width: 2.5px; height: 30px; background: var(--ink); margin-left: 2px; vertical-align: middle; }
 .bar { height: 8px; border-radius: 4px; background: #dfe3d9; overflow: hidden; }
 .bar i { display: block; height: 100%; background: var(--ink); border-radius: 4px; }
-.flatcell { display: grid; grid-template-columns: repeat(2, 54px); grid-template-rows: repeat(3, 54px); grid-auto-flow: column; gap: 22px; }
-.flatcell i { border-radius: 50%; box-shadow: inset 0 0 0 3px #c9cec3; }
-.flatcell i.on { background: var(--ink); box-shadow: none; }
 .notice { display: flex; align-items: center; gap: 14px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--ink); padding: 0 22px; height: 76px; font-weight: 700; font-size: 19px; }
 #screen { position: absolute; inset: 0; pointer-events: none; }
 #three { position: absolute; left: 0; top: 0; display: none; }
@@ -88,7 +85,6 @@ body { font-family: "AHN", system-ui, sans-serif; color: var(--ink); -webkit-fon
 
     <!-- feedback -->
     <div class="g t-prompt" id="g-correct" style="left:420px;top:706px;width:600px">Correct!</div>
-    <div class="g flatcell" id="g-flat" style="left:634px;top:418px"><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i></div>
     <div class="g t-body" id="g-well" style="left:420px;top:780px;width:600px;text-align:center">Well done — it was “h”.</div>
     <div class="g btn btn-ink" id="g-results" style="left:448px;top:870px;width:544px"><span>See results</span></div>
 

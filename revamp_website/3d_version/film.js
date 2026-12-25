@@ -90,7 +90,7 @@ const EVENTS = {
   clicks: CLICKS, grab: GRAB, taps: TAPS, silences: SILENCES, type: [7.0],
   swoosh: [1.0, 2.0, 3.0, 8.5, 12.5, 14.0, 15.0], appear: [1.5, 3.5, 5.5, 6.0, 8.5, 12.0, 13.0, 13.5],
   hover: [0.5, 2.5, 9.5], check: [14.5], chime: [8.0], unlock: [13.5], settle: [15.5],
-  ring: [12.6], spin: [11.0], push: [9.0], rise: [8.62],
+  ring: [12.6], spin: [11.0], push: [9.0], rise: [8.85],
 };
 
 /* ---------------------------------------------------------------- text windows */
@@ -100,7 +100,7 @@ const WIN = {
   "g-head": [[3.08, 12.5]], "g-c8": [[3.08, 8.0]], "g-c9": [[8.08, 12.5]],
   "g-feel": [[3.58, 5.5]], "g-which": [[5.58, 8.0]], "g-again": [[5.58, 8.0]],
   "g-field": [[6.0, 8.0]], "g-check": [[6.0, 8.0]],
-  "g-correct": [[8.08, 12.5]], "g-flat": [[8.5, 8.98]], "g-well": [[8.58, 12.5]], "g-results": [[12.0, 12.5]],
+  "g-correct": [[8.08, 12.5]], "g-well": [[8.58, 12.5]], "g-results": [[12.0, 12.5]],
   "g-ring": [[12.58, 14.0]], "g-pct": [[12.58, 14.0]], "g-sum": [[13.08, 14.0]], "g-unlock": [[13.5, 14.0]],
   "g-toast": [[14.08, 15.0]],
 };
@@ -231,7 +231,7 @@ cam3.lookAt(0, 0, 0);
 const MODEL = { feedback: [720, 540, 200], toast: [460, 720, 58] };
 const modelC = [0, 1, 2].map((i) => ch([[8.5, MODEL.feedback[i]], [14.0, MODEL.toast[i]]], SPR.follow));
 const tilt = ch([[9.0, -0.62], [15.5, 0]], [9, 0.9]);
-const MODEL_ON = [[8.5, 12.7], [14.0, 15.2]];
+const MODEL_ON = [[8.6, 12.7], [14.0, 15.2]];
 const HERO_YAW = -0.42;
 const GAIN = 0.42 * Math.PI / 180; // radians per world px
 
@@ -292,7 +292,7 @@ function seek(t) {
   const modelOn = MODEL_ON.some(([a, b]) => t >= a && t < b);
   if (modelOn) {
     const [mx, my, mw] = modelC.map((f) => f(t));
-    const fadeIn = t < 12.7 ? clamp((t - 8.5) / 0.2) : clamp((t - 14.0) / 0.15);
+    const fadeIn = t < 12.7 ? clamp((t - 8.6) / 0.2) : clamp((t - 14.0) / 0.15);
     const fadeOut = t < 12.7 ? 1 - clamp((t - 12.5) / 0.12) : 1 - clamp((t - 15.0) / 0.2);
     const [sx, sy] = toScreen(mx, my);
     const px = mw * s; // tile width on screen
@@ -310,7 +310,7 @@ function seek(t) {
     cam3.zoom = px / (model.W * size / visH);
     cam3.setViewOffset(size, size, -(sx - size / 2 - left), -(sy - size / 2 - top), size, size);
     cam3.updateProjectionMatrix();
-    const rise = clamp(S(t - 8.62, 14, 0.8), 0, 1.2);
+    const rise = clamp(S(t - 8.85, 14, 0.8), 0, 1.2);
     for (const d of model.domes) d.scale.set(1, 1, Math.max(0.001, rise));
     model.root.rotation.set(tilt(t), yaw(t), 0, "YXZ");
     model.shadow.material.opacity = 0.8 * clamp(-tilt(t) / 0.62);
