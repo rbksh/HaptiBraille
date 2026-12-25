@@ -306,6 +306,12 @@
     return pattern;
   }
 
+  /** Tell listeners (the 3D paper) what the demo is doing. */
+  function announce(root, name, detail) {
+    detail.id = root.id || "";
+    document.dispatchEvent(new CustomEvent(name, { detail: detail }));
+  }
+
   function Instrument(root) {
     this.root = root;
     this.cell = root.querySelector(".instrument-stage .cell");
@@ -351,6 +357,7 @@
   Instrument.prototype.render = function () {
     var text = this.text();
     this.seq = buildSequence(text, this.profile());
+    if (text !== this.lastText) { this.lastText = text; announce(this.root, "hb:text", { text: text }); }
     var seq = this.seq;
 
     this.readout.innerHTML = "";
@@ -391,6 +398,7 @@
     var self = this;
     var start = performance.now();
     var lastCell = -1;
+    var lastTap = null;
     var spans = this.readout.children;
     var dots = this.cell.children;
 
@@ -428,6 +436,10 @@
           var r = self.cell.getBoundingClientRect();
           addRipple(r.left + r.width / 2, r.top + r.height / 2, 0.6);
         }
+      }
+      if (seg && seg.kind === "tap" && seg !== lastTap) {
+        lastTap = seg;
+        announce(self.root, "hb:tap", { ci: seg.cell, slot: seg.slot });
       }
       for (var d = 0; d < 6; d++) {
         dots[d].classList.toggle("hit", !!seg && seg.kind === "tap" && seg.slot === d);
