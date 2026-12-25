@@ -25,8 +25,8 @@
   };
   var DOT = 2.5, PITCH = 6.2, R = 0.78;
   var AMBER = new THREE.Color(0xe9a21f);
-  var PAPER = new THREE.Color(0xeceee7);
-  var DOTCOL = new THREE.Color(0xf4f5f0);
+  var PAPER = new THREE.Color(0xd9ddd3);
+  var DOTCOL = new THREE.Color(0xe4e7df);
 
   /* Fibre texture so the paper doesn't look like plastic. */
   var fibre = (function () {
@@ -89,8 +89,8 @@
     paper.receiveShadow = true;
     scene.add(paper);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb4bbae, 0.62));
-    var sun = this.sun = new THREE.DirectionalLight(0xfff4e2, 1.05);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa294, 0.5));
+    var sun = this.sun = new THREE.DirectionalLight(0xfff4e2, 0.85);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.radius = 3;
@@ -144,7 +144,7 @@
       if (ci > 0) x += PITCH * (cell.gapBefore ? 2 : 1);
       for (var s = 0; s < 6; s++) {
         if (cell.dots.indexOf(String(s + 1)) === -1) continue;
-        var mesh = new THREE.Mesh(domeGeo, new THREE.MeshStandardMaterial({ color: DOTCOL.clone(), roughness: 0.62 }));
+        var mesh = new THREE.Mesh(domeGeo, new THREE.MeshStandardMaterial({ color: DOTCOL.clone(), roughness: 0.82 }));
         mesh.position.set(x + (s < 3 ? 0 : DOT), 0, (s % 3) * DOT);
         mesh.castShadow = true; mesh.receiveShadow = true;
         g.add(mesh);
@@ -202,14 +202,14 @@
     var t = now / 1000, px = this.pointer.x, py = this.pointer.y;
 
     // Camera: looking down at the sheet, leaning a little with the pointer.
-    var tilt = THREE.MathUtils.degToRad(54 - py * 5), yaw = px * 0.12;
+    var tilt = THREE.MathUtils.degToRad(60 - py * 5), yaw = px * 0.12;
     var d = this.dist || 60;
     this.camera.position.set(Math.sin(yaw) * Math.cos(tilt) * d, Math.sin(tilt) * d, Math.cos(yaw) * Math.cos(tilt) * d);
     this.camera.lookAt(0, 0, 0);
 
     // Raking light, low across the paper: the way embossing is read by eye.
     var az = (reduce ? -0.9 : -0.9 + Math.sin(t * 0.25) * 0.25) + px * 0.9;
-    var el = THREE.MathUtils.degToRad(24);
+    var el = THREE.MathUtils.degToRad(30);
     var L = 120;
     this.sun.position.set(Math.cos(az) * Math.cos(el) * L, Math.sin(el) * L, Math.sin(az) * Math.cos(el) * L);
     var sc = this.sun.shadow.camera, half = Math.max(this.width, 20) * 0.75;
@@ -229,7 +229,7 @@
       var k = (now - dot.kick) / 1000, env = 0;
       if (k >= 0 && k < 1.2) { env = k < 0.06 ? k / 0.06 : Math.exp(-(k - 0.06) * 5.5); busy = true; }
       var h = dot.h * (1 + env * 0.9);
-      dot.mesh.scale.set(1 + env * 0.12, Math.max(0.001, 0.62 * h), 1 + env * 0.12);
+      dot.mesh.scale.set(1 + env * 0.12, Math.max(0.001, 0.72 * h), 1 + env * 0.12);
       dot.mesh.material.color.copy(DOTCOL).lerp(AMBER, env);
       dot.mesh.material.emissive.copy(AMBER).multiplyScalar(env * 0.55);
     }
