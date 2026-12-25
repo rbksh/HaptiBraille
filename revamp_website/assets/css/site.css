@@ -534,3 +534,13 @@ code { overflow-wrap: anywhere; }
 .sheet-num { display: none; width: 210px; height: 118px; margin-bottom: 26px; border-radius: 18px; }
 .has-3d .sheet-num { display: block; }
 .has-3d .page-head > .cell-pair { display: none; }
+
+/* The big letter h: a card with its dots standing above it in depth */
+.big-cell {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .6s var(--ease);
+}
+.big-cell > .cell { transform: translateZ(28px); }
+.big-cell .nums { transform: translateZ(14px); }
+.big-cell figcaption { transform: translateZ(10px); }
