@@ -177,7 +177,7 @@
     var vfov = THREE.MathUtils.degToRad(this.camera.fov);
     var hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
     var dW = (w / 2) / Math.tan(hfov / 2);
-    var dH = ((DOT * 2 + PITCH * 1.3) / 2) / Math.tan(vfov / 2) * 1.6;
+    var dH = ((DOT * 2 + 5) / 2) / Math.tan(vfov / 2) * 1.2;
     this.dist = Math.max(dW, dH);
   };
 
