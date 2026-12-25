@@ -490,3 +490,10 @@ pre .c { color: #7f8a99; } pre .k { color: var(--app-talk); } pre .s { color: va
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
 
+/* small-screen touch-ups */
+code { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .beats { gap: 4px; }
+  .beats li { font-size: .74rem; }
+  .braille-line .cell { --dot: 7px; --gap: 3px; }
+}
