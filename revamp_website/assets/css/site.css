@@ -529,3 +529,8 @@ code { overflow-wrap: anywhere; }
 }
 .js .device.is-in { animation: none; }
 .js .device.buzz, .js .device.is-in.buzz { animation: buzz .11s linear; }
+
+/* Chapter numbers as small embossed cards (the flat cells stay without WebGL) */
+.sheet-num { display: none; width: 210px; height: 118px; margin-bottom: 26px; border-radius: 18px; }
+.has-3d .sheet-num { display: block; }
+.has-3d .page-head > .cell-pair { display: none; }
