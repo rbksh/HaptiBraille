@@ -323,6 +323,7 @@
     this.button = root.querySelector("[data-play-button]");
     this.status = root.querySelector(".instrument-status");
     this.fixed = root.getAttribute("data-text");
+    this.device = root.querySelector(".device");
     this.raf = 0;
     this.canVibrate = typeof navigator.vibrate === "function";
     fillCell(this.cell, "");
@@ -440,6 +441,12 @@
       if (seg && seg.kind === "tap" && seg !== lastTap) {
         lastTap = seg;
         announce(self.root, "hb:tap", { ci: seg.cell, slot: seg.slot });
+        // The phone on screen buzzes with each tap, like the real one in your hand.
+        if (self.device && !reduceMotion) {
+          self.device.classList.remove("buzz");
+          void self.device.offsetWidth;
+          self.device.classList.add("buzz");
+        }
       }
       for (var d = 0; d < 6; d++) {
         dots[d].classList.toggle("hit", !!seg && seg.kind === "tap" && seg.slot === d);

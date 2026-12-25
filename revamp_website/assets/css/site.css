@@ -520,3 +520,11 @@ code { overflow-wrap: anywhere; }
 }
 .js .device { animation: device-in 1.3s var(--ease) .2s both; }
 @media (prefers-reduced-motion: reduce) { .js .device { animation: none; } }
+/* A tap: a short, tight shake. Uses translate/rotate so it stacks on the tilt. */
+@keyframes buzz {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  20% { translate: 1.6px -.6px; rotate: .5deg; }
+  45% { translate: -1.6px .6px; rotate: -.5deg; }
+  70% { translate: 1px 0; rotate: .25deg; }
+}
+.device.buzz { animation: buzz .11s linear; }
