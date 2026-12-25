@@ -324,6 +324,13 @@
     this.status = root.querySelector(".instrument-status");
     this.fixed = root.getAttribute("data-text");
     this.device = root.querySelector(".device");
+    if (this.device) {
+      var dev = this.device;
+      // Once the entrance has played, keep it from replaying when .buzz comes and goes.
+      dev.addEventListener("animationend", function (e) {
+        if (e.animationName === "device-in") dev.classList.add("is-in");
+      });
+    }
     this.raf = 0;
     this.canVibrate = typeof navigator.vibrate === "function";
     fillCell(this.cell, "");

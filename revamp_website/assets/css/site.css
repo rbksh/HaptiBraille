@@ -527,4 +527,5 @@ code { overflow-wrap: anywhere; }
   45% { translate: -1.6px .6px; rotate: -.5deg; }
   70% { translate: 1px 0; rotate: .25deg; }
 }
-.device.buzz { animation: buzz .11s linear; }
+.js .device.is-in { animation: none; }
+.js .device.buzz, .js .device.is-in.buzz { animation: buzz .11s linear; }
